@@ -2,7 +2,7 @@
 import './App.css'
 import SearchBar from './Search'
 import Top from './Tops'
-import Result from './Result'
+//import Result from './Result'
 
 function App() {
   // const [count, setCount] = useState(0)
