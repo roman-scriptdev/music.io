@@ -1,0 +1,49 @@
+import {type JioSaavnResponse} from './types.ts'
+
+
+
+
+
+async function getSong(song: string): Promise<JioSaavnResponse | null> {
+
+        String(song)
+        console.log('Searching for:', song)
+        const URL = `https://music-io-api.vercel.app/api/search/songs?query=${encodeURIComponent(song)}&page=0&limit=50`;
+     try {
+         const res =  await fetch(URL);
+         if(!res.ok) {
+             console.error('Search request failed with status', res.status)
+             return null
+         }
+         let re3:JioSaavnResponse = await res.json();
+         console.dir(re3);
+         return re3;
+     } catch (err) {
+         console.error('getSong error', err)
+         return null
+     }
+}
+
+
+//for future likes code is below 
+
+// async function storeLike (songName:string) {
+// const history = await localStorage.getItem("likedSongs") ?? '';
+// await localStorage.setItem("likedSongs", history + songName + ",");
+// }
+
+// async function removeLike(songName:string){
+//     const history = await localStorage.getItem("likedSongs") ?? '';
+//     const updatedHistory = history.replace(new RegExp(`${songName},?`), '');
+//     await localStorage.setItem("likedSongs", updatedHistory);
+// }
+
+// async function getLikedSongs() {
+
+// }
+
+// export default storeLike;
+
+//for future is above
+
+export default getSong;
