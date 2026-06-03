@@ -3,7 +3,7 @@ import getSong from "./main.ts";
 import Result from "./Result.tsx";
 import { type JioSaavnResponse } from "./types.ts";
 
-// Define a type for the formatted song object
+// Define a type for the formatted song object 
 interface SongItem {
   name: string;
   imageUrl: string;
