@@ -33,14 +33,27 @@
 
 @keyframes pulse-glow {
   0% {
-    box-shadow: 0 0 5px rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 5px rgb(255, 0, 0);
   }
-  50% {
-    /* The shadow expands and grows brighter at the peak of the pulse */
-    box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+  20% {
+    /* The shadow starts to expand and brighten */
+    box-shadow: 0 0 10px rgb(255, 145, 0);
+  }
+  40% {
+    /* The shadow starts to expand and brighten */
+    box-shadow: 0 0 10px rgb(251, 255, 0);
+  }
+  60% {
+    /* The shadow starts to expand and brighten */
+    box-shadow: 0 0 10px rgb(81, 255, 0);
+  }
+  80% {
+    /* The shadow starts to expand and brighten */
+    box-shadow: 0 0 10px rgb(0, 119, 255);
   }
   100% {
-    box-shadow: 0 0 5px rgba(255, 255, 255, 0.4);
+    /* The shadow starts to expand and brighten */
+    box-shadow: 0 0 10px rgb(255, 0, 234);
   }
 }
 
@@ -54,7 +67,7 @@
 
 #searchBar {
   display: flex;
-  margin: 2%;
+  /* margin: 2%; */
   justify-self: center;
   background-color: rgba(255, 255, 255, 0.062);
   backdrop-filter: blur(20px);
@@ -66,7 +79,7 @@
   font-family: "Courier New", Courier, monospace;
   border: 1px solid rgb(255, 255, 255);
   box-shadow: 0px 0px 1px white;
-  animation: pulse-glow 2s ease-in-out infinite;
+  animation: pulse-glow 2s ease infinite;
 }
 
 #searchButton {
@@ -95,4 +108,29 @@ audio {
   display: flex;
   align-items: center;
   margin-top: 0.5em;
+}
+
+/* Only applies to scrollbars inside your search results area */
+#resultsContainer ::-webkit-scrollbar {
+  width: 6px;
+  /* animation: pulse-glow 2s ease-in-out infinite; */
+}
+
+#resultsContainer ::-webkit-scrollbar-track {
+  background: linear-gradient(
+    to bottom,
+    red,
+    blue,
+    yellow,
+    rgb(255, 4, 180),
+    orange
+  );
+
+  border-radius: 4px;
+  /* Makes the track blend into the background completely */
+}
+
+#resultsContainer ::-webkit-scrollbar-thumb {
+  background: #fdfdfd;
+  border-radius: 4px;
 }
