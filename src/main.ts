@@ -24,6 +24,15 @@ async function getSong(song: string): Promise<JioSaavnResponse | null> {
      }
 }
 
+export function findBitrate (audioUrl:string, bitrate:string) {
+    let idx1 = audioUrl.lastIndexOf("_");
+    let idx2 = audioUrl.lastIndexOf(".mp4");
+    if (idx1 !== -1 && idx2 !== -1 && idx2 > idx1) {
+        let main = audioUrl.substring(0, idx1) + bitrate ;
+        console.log(main);
+        return main;
+    }
+}
 
 //for future likes code is below 
 
